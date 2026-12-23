@@ -50,7 +50,19 @@ export const about = {
     ],
 };
 
-export const focus = {
+export type FocusCard = {
+    key: string;
+    meta: string;
+    title: string;
+    text: string;
+    points?: { label: string; text: string }[];
+    tags: string[];
+    highlight?: boolean;
+    href?: string;
+    linkLabel?: string;
+};
+
+export const focus: { title: string; cards: FocusCard[] } = {
     title: 'Current focus',
     cards: [
         {
@@ -58,8 +70,15 @@ export const focus = {
             meta: 'SOČ & platform engineering',
             title: 'StudentHost',
             text: 'Automated Debian Proxmox LXC provisioning, Angie reverse proxying, NetBird mesh networking and Authentik/AD integration. A self-service platform for student projects, from the hypervisor to the admin UI.',
+            points: [
+                { label: 'Provisioning', text: 'Automated Debian LXC containers on Proxmox VE' },
+                { label: 'Network & access', text: 'Angie reverse proxy, NetBird mesh, Authentik / AD' },
+                { label: 'Application', text: 'ASP.NET Core API and Angular admin UI' },
+            ],
             tags: ['Proxmox VE', 'Debian', 'Angie', 'NetBird', 'Authentik', 'ASP.NET Core', 'Angular'],
             highlight: true,
+            href: 'https://soc.michalec.it',
+            linkLabel: 'soc.michalec.it',
         },
         {
             key: 'lab',
@@ -78,26 +97,54 @@ export const focus = {
     ],
 };
 
-export const work = {
+export type WorkItem = {
+    title: string;
+    meta: string;
+    source: string;
+    href: string;
+    linkLabel: string;
+    text: string;
+    tags: string[];
+};
+
+export const work: { title: string; items: WorkItem[] } = {
     title: 'Selected work',
     items: [
         {
             title: 'StudentHost',
             meta: 'SOČ · platform engineering',
+            source: 'soc.michalec.it',
+            href: 'https://soc.michalec.it',
+            linkLabel: 'Open StudentHost',
             text: 'Automated Debian Proxmox LXC provisioning, Angie reverse proxying, NetBird mesh networking and Authentik/AD integration behind a self-service platform for student projects.',
             tags: ['Proxmox VE', 'Debian', 'Angie', 'NetBird', 'Authentik', 'ASP.NET Core', 'Angular'],
         },
         {
-            title: 'README dither generator',
-            meta: 'GitHub · tooling',
-            text: 'A TypeScript generator that turns GitHub telemetry and a slanted Bayer field into the README banner and stats card, refreshed by GitHub Actions.',
-            tags: ['TypeScript', 'GitHub Actions', 'SVG', 'Bayer dither'],
+            title: 'homelab',
+            meta: 'GitHub · homelab',
+            source: 'github.com/martasskv5/homelab',
+            href: 'https://github.com/martasskv5/homelab',
+            linkLabel: 'Open homelab on GitHub',
+            text: 'Docker Compose stacks for my self-hosted lab: Authentik, NetBird, a Traefik internal reverse proxy with step-ca, NetBox, phpIPAM, Prometheus and Grafana monitoring, Portainer, a local registry and Uptime Kuma.',
+            tags: ['Docker Compose', 'Traefik', 'step-ca', 'Authentik', 'NetBird', 'NetBox', 'Prometheus'],
         },
         {
-            title: 'pve99 development lab',
-            meta: 'Homelab · infrastructure',
-            text: 'A Proxmox development lab for testing deployments end to end: static sites, containers, DNS, TLS, identity and reverse proxies, rebuilt from scripts.',
-            tags: ['Proxmox VE', 'OPNsense', 'NetBird', 'Angie'],
+            title: 'dotFiles',
+            meta: 'GitHub · dotfiles',
+            source: 'github.com/martasskv5/dotFiles',
+            href: 'https://github.com/martasskv5/dotFiles',
+            linkLabel: 'Open dotFiles on GitHub',
+            text: 'Per-host dotfiles and shared configs for pc995-btw and nb995-btw, linked into place by link.sh: niri, Waybar, rofi, kitty, wallust theming, Noctalia, zsh, Neovim and systemd user units.',
+            tags: ['Shell', 'niri', 'Waybar', 'rofi', 'wallust', 'Noctalia', 'CachyOS'],
+        },
+        {
+            title: 'kb',
+            meta: 'GitHub · tooling',
+            source: 'github.com/martasskv5/kb',
+            href: 'https://github.com/martasskv5/kb',
+            linkLabel: 'Open kb on GitHub',
+            text: 'A personal knowledge base for AI chats: a browser userscript saves web chats into an Obsidian vault, while a local Python server lets those chats run sandboxed file and shell tools.',
+            tags: ['Python', 'FastAPI', 'Userscript', 'Obsidian', 'uv'],
         },
     ],
 };

@@ -141,7 +141,7 @@ import {
         <section class="bg-card" aria-labelledby="focus-title">
             <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
                 <h2 id="focus-title" class="font-mono text-3xl font-bold tracking-tight">{focus.title}</h2>
-                <div class="mt-12 grid gap-4 lg:grid-cols-3">
+                <div class="mt-12 grid gap-4 lg:grid-cols-2">
                     {
                         focus.cards.map((card) => (
                             <DitherCard
@@ -157,16 +157,46 @@ import {
                                     aria-hidden="true"
                                     class="pointer-events-none absolute inset-0 bg-card/65"
                                     style="z-index: -5"></span>
-                                <p class="font-mono text-xs text-card-foreground/65">{card.meta}</p>
-                                <h3 class="mt-3 text-xl font-semibold text-card-foreground">{card.title}</h3>
-                                <p class="mt-2 max-w-[60ch] leading-relaxed text-card-foreground/80">{card.text}</p>
-                                <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label="Tools used">
-                                    {card.tags.map((tag) => (
-                                        <li class="border border-border bg-background px-2.5 py-1 font-mono text-xs text-card-foreground/85">
-                                            {tag}
-                                        </li>
-                                    ))}
-                                </ul>
+                                <div
+                                    class={`grid gap-6 ${card.points ? 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8' : ''}`}
+                                >
+                                    <div>
+                                        <p class="font-mono text-xs text-card-foreground/65">{card.meta}</p>
+                                        <h3 class="mt-3 text-xl font-semibold text-card-foreground">{card.title}</h3>
+                                        <p class="mt-2 max-w-[60ch] leading-relaxed text-card-foreground/80">{card.text}</p>
+                                    </div>
+                                    {card.points ? (
+                                        <dl class="grid content-start gap-3 border-t border-border pt-5 text-sm lg:border-t-0 lg:border-l lg:border-border lg:pt-0 lg:pl-7">
+                                            {card.points.map((point) => (
+                                                <div class="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-3">
+                                                    <dt class="font-mono text-xs text-card-foreground/60">{point.label}</dt>
+                                                    <dd class="text-card-foreground/85">{point.text}</dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    ) : null}
+                                </div>
+                                <div class="mt-auto flex flex-wrap items-center justify-between gap-4">
+                                    <ul class="flex flex-wrap gap-2" aria-label="Tools used">
+                                        {card.tags.map((tag) => (
+                                            <li class="border border-border bg-background px-2.5 py-1 font-mono text-xs text-card-foreground/85">
+                                                {tag}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    {card.href ? (
+                                        <a
+                                            href={card.href}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            class="inline-flex items-center gap-1.5 font-mono text-xs text-brand-text underline underline-offset-4 transition-colors hover:text-card-foreground"
+                                            aria-label={`${card.title} — ${card.linkLabel}`}
+                                        >
+                                            {card.linkLabel}
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                    ) : null}
+                                </div>
                             </DitherCard>
                         ))
                     }
@@ -180,10 +210,28 @@ import {
             <div class="mt-12 divide-y divide-border border-y border-border">
                 {
                     work.items.map((item) => (
-                        <article class="grid gap-4 py-8 sm:grid-cols-[12rem_1fr] sm:gap-8">
-                            <p class="font-mono text-sm text-muted-foreground">{item.meta}</p>
+                        <article class="grid gap-4 py-8 sm:grid-cols-[15rem_1fr] sm:gap-8">
                             <div>
-                                <h3 class="text-xl font-semibold">{item.title}</h3>
+                                <p class="font-mono text-sm text-muted-foreground">{item.meta}</p>
+                                <p class="mt-1 font-mono text-xs break-words text-muted-foreground/70">{item.source}</p>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold">
+                                    <a
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        class="group inline-flex items-baseline gap-2 underline-offset-4 transition-colors hover:text-brand-text hover:underline"
+                                        aria-label={item.linkLabel}
+                                    >
+                                        {item.title}
+                                        <span
+                                            aria-hidden="true"
+                                            class="font-mono text-base text-muted-foreground transition-colors group-hover:text-brand-text"
+                                            >↗</span
+                                        >
+                                    </a>
+                                </h3>
                                 <p class="mt-2 max-w-[56ch] leading-relaxed text-muted-foreground">{item.text}</p>
                                 <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tools used">
                                     {item.tags.map((tag) => (
