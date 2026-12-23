@@ -1,0 +1,277 @@
+---
+import Base from '../layouts/Base.astro';
+import MonogramHero from '../components/MonogramHero';
+import { DitherText } from '../components/dithercn/dither-text';
+import { Divider } from '../components/dithercn/divider';
+import { StatCard } from '../components/dithercn/stat-card';
+import { DitherCard } from '../components/dithercn/dither-card';
+import {
+    about,
+    contact,
+    focus,
+    footer,
+    hero,
+    nav,
+    profile,
+    stack,
+    telemetry,
+    work,
+} from '../content';
+---
+
+<Base title={profile.meta.title} description={profile.meta.description}>
+    <a
+        href="#about"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-background focus:px-3 focus:py-2"
+        >Skip to content</a
+    >
+
+    <header class="fixed inset-x-0 top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+            <a href="#" class="flex shrink-0 items-center gap-2.5" aria-label={`${profile.name} home`}>
+                <span
+                    class="grid size-7 place-items-center bg-foreground font-mono text-xs font-bold tracking-tight text-background"
+                    aria-hidden="true">{profile.initials}</span
+                >
+                <span class="hidden font-mono text-sm font-bold tracking-tight sm:inline">{profile.name}</span>
+            </a>
+            <nav aria-label="Main" class="hidden items-center gap-1 md:flex">
+                {
+                    nav.map((item) => (
+                        <a
+                            href={item.href}
+                            class="px-3 py-2 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {item.label}
+                        </a>
+                    ))
+                }
+            </nav>
+            <div class="flex items-center gap-1">
+                <button type="button" data-theme-toggle class="icon-btn" title="Toggle theme">
+                    <svg
+                        class="size-4.5 dark:hidden"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                        ></path></svg
+                    >
+                    <svg
+                        class="hidden size-4.5 dark:block"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        ><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path
+                            d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"
+                        ></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path
+                            d="m19.07 4.93-1.41 1.41"></path></svg
+                    >
+                    <span class="sr-only">Toggle theme</span>
+                </button>
+                <a href={profile.links.email} class="btn btn-primary ml-2 h-9 text-[0.8125rem]">Email me</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero: the dithered MM monogram over a drifting field -->
+        <MonogramHero client:load>
+            <p class="font-mono text-sm text-muted-foreground">{hero.kicker}</p>
+            <DitherText
+                as="h1"
+                id="hero-title"
+                client:load
+                color="ink"
+                fill="gradient"
+                direction="down"
+                from={1}
+                to={0.45}
+                cell={3}
+                className="mt-4 block max-w-[14ch] font-mono text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-6xl"
+            >
+                {hero.name}
+            </DitherText>
+            <p class="mt-4 font-mono text-sm text-brand-text">{hero.subtitle}</p>
+            <p class="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">{hero.lead}</p>
+            <div class="mt-9 flex flex-wrap gap-3">
+                <a href="#work" class="btn btn-primary">{hero.primary}</a>
+                <a href={profile.links.github} class="btn btn-ghost">{hero.secondary}</a>
+            </div>
+        </MonogramHero>
+
+        <!-- About -->
+        <section id="about" class="mx-auto max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="about-title">
+            <div class="grid gap-12 md:grid-cols-[1.15fr_1fr] md:gap-16">
+                <div>
+                    <h2 id="about-title" class="font-mono text-3xl font-bold tracking-tight text-balance">
+                        {about.title}
+                    </h2>
+                    <div class="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground">
+                        <p>
+                            {about.before}<span class="text-foreground">{about.highlight}</span>{about.after}
+                        </p>
+                        <p>{about.second}</p>
+                    </div>
+                </div>
+
+                <aside class="self-start border border-border bg-card" aria-label={about.factsTitle}>
+                    <dl class="space-y-4 p-6 text-sm">
+                        {
+                            about.facts.map((fact) => (
+                                <div>
+                                    <dt class="text-xs text-muted-foreground">{fact.term}</dt>
+                                    <dd class:list={['mt-1', { 'font-medium': fact.strong }]}>{fact.value}</dd>
+                                </div>
+                            ))
+                        }
+                    </dl>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Current focus -->
+        <section class="bg-card" aria-labelledby="focus-title">
+            <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+                <h2 id="focus-title" class="font-mono text-3xl font-bold tracking-tight">{focus.title}</h2>
+                <div class="mt-12 grid gap-4 lg:grid-cols-3">
+                    {
+                        focus.cards.map((card) => (
+                            <DitherCard
+                                glow="top-right"
+                                reach={card.highlight ? 280 : 190}
+                                strength={0.34}
+                                color={card.highlight ? 'orange' : 'ink'}
+                                interactive
+                                className={`relative p-6 ${card.highlight ? 'lg:col-span-2' : ''}`}
+                            >
+                                {/* Scrim between the dither glow and the copy keeps text legible. */}
+                                <span
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute inset-0 bg-card/65"
+                                    style="z-index: -5"></span>
+                                <p class="font-mono text-xs text-card-foreground/65">{card.meta}</p>
+                                <h3 class="mt-3 text-xl font-semibold text-card-foreground">{card.title}</h3>
+                                <p class="mt-2 max-w-[60ch] leading-relaxed text-card-foreground/80">{card.text}</p>
+                                <ul class="mt-auto flex flex-wrap gap-2 pt-6" aria-label="Tools used">
+                                    {card.tags.map((tag) => (
+                                        <li class="border border-border bg-background px-2.5 py-1 font-mono text-xs text-card-foreground/85">
+                                            {tag}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </DitherCard>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected work -->
+        <section id="work" class="mx-auto max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="work-title">
+            <h2 id="work-title" class="font-mono text-3xl font-bold tracking-tight">{work.title}</h2>
+            <div class="mt-12 divide-y divide-border border-y border-border">
+                {
+                    work.items.map((item) => (
+                        <article class="grid gap-4 py-8 sm:grid-cols-[12rem_1fr] sm:gap-8">
+                            <p class="font-mono text-sm text-muted-foreground">{item.meta}</p>
+                            <div>
+                                <h3 class="text-xl font-semibold">{item.title}</h3>
+                                <p class="mt-2 max-w-[56ch] leading-relaxed text-muted-foreground">{item.text}</p>
+                                <ul class="mt-4 flex flex-wrap gap-2" aria-label="Tools used">
+                                    {item.tags.map((tag) => (
+                                        <li class="border border-border bg-card px-2.5 py-1 font-mono text-xs">{tag}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </section>
+
+        <!-- Stack -->
+        <section id="stack" class="border-y border-border bg-card" aria-labelledby="stack-title">
+            <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+                <h2 id="stack-title" class="font-mono text-3xl font-bold tracking-tight">{stack.title}</h2>
+                <dl class="mt-12 divide-y divide-border border-y border-border">
+                    {
+                        stack.groups.map((row) => (
+                            <div class="grid gap-3 py-5 sm:grid-cols-[12rem_1fr] sm:items-baseline">
+                                <dt class="font-mono text-sm text-muted-foreground">{row.group}</dt>
+                                <dd class="flex flex-wrap gap-2">
+                                    {row.items.map((item) => (
+                                        <span class="border border-border bg-background px-2.5 py-1 font-mono text-sm">
+                                            {item}
+                                        </span>
+                                    ))}
+                                </dd>
+                            </div>
+                        ))
+                    }
+                </dl>
+            </div>
+        </section>
+
+        <!-- GitHub telemetry -->
+        <section class="mx-auto max-w-6xl px-4 py-24 sm:px-6" aria-labelledby="telemetry-title">
+            <h2 id="telemetry-title" class="font-mono text-3xl font-bold tracking-tight">{telemetry.title}</h2>
+            <Divider label={telemetry.label} className="mt-8" />
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                {
+                    telemetry.stats.map((stat) => (
+                        <StatCard
+                            label={stat.label}
+                            value={stat.value}
+                            color={stat.color}
+                            className={stat.color === 'orange' ? 'border-brand/40' : undefined}
+                        />
+                    ))
+                }
+            </div>
+            <p class="mt-6 max-w-[64ch] text-sm text-muted-foreground">
+                {telemetry.note}{' '}
+                <a href={profile.links.github} class="text-foreground underline underline-offset-4">{telemetry.cta}</a>
+            </p>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="relative overflow-hidden border-t border-border bg-card" aria-labelledby="contact-title">
+            <div
+                class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 sm:px-6 md:flex-row md:items-center md:justify-between"
+            >
+                <div>
+                    <h2 id="contact-title" class="max-w-[24ch] font-mono text-2xl font-bold tracking-tight text-balance">
+                        {contact.title}
+                    </h2>
+                    <p class="mt-2 max-w-[56ch] text-muted-foreground">{contact.text}</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href={profile.links.email} class="btn btn-primary">{contact.primary}</a>
+                    <a href={profile.links.site} class="btn btn-ghost">{contact.secondary}</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-border">
+        <div
+            class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6"
+        >
+            <p>{footer.credit}</p>
+            <p class="flex flex-wrap gap-4">
+                <a href={profile.links.email} class="hover:text-foreground">Email</a>
+                <a href={profile.links.github} class="hover:text-foreground">GitHub</a>
+                <a href={profile.links.site} class="hover:text-foreground">michalec.it</a>
+                <a href={profile.links.studenthost} class="hover:text-foreground">StudentHost</a>
+            </p>
+        </div>
+    </footer>
+</Base>

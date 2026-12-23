@@ -1,0 +1,9 @@
+# Re-include project sources ignored by a parent/global .gitignore (e.g. a
+# dotfiles repo with `*`). Tailwind v4's source scanner honors ancestor
+# .gitignore files and would otherwise generate no utility classes.
+!*
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log

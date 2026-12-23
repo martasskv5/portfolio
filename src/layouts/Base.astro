@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+
+interface Props {
+    title: string;
+    description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="theme-color" content="#ffffff" />
+        <script is:inline>
+            // Same theme logic as the StudentHost landing page: localStorage.theme is
+            // "light", "dark" or "system" (unset = system), applied as shadcn's `.dark`
+            // class on <html> (dithercn reads it too). Runs before paint, so no flash.
+            (() => {
+                const html = document.documentElement;
+                const media = window.matchMedia('(prefers-color-scheme: dark)');
+                let theme = 'system';
+                try {
+                    theme = localStorage.getItem('theme') ?? 'system';
+                } catch {}
+                const palettes = ['ember', 'leaf', 'moss', 'rose', 'mono'];
+                const darkBars = {
+                    ember: '#1b0e04',
+                    leaf: '#021709',
+                    moss: '#0d1404',
+                    rose: '#1e0a0e',
+                    mono: '#0d0d0d',
+                };
+                try {
+                    const palette = localStorage.getItem('portfolio.palette');
+                    if (palette && palettes.includes(palette)) html.dataset.palette = palette;
+                } catch {}
+                const apply = () => {
+                    const dark = theme === 'dark' || (theme !== 'light' && media.matches);
+                    html.classList.toggle('dark', dark);
+                    html.dataset.theme = theme;
+                    const palette = html.dataset.palette || 'ember';
+                    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+                        'content',
+                        dark ? (darkBars[palette] ?? darkBars.ember) : '#ffffff'
+                    );
+                };
+                apply();
+                media.addEventListener('change', apply);
+                new MutationObserver(apply).observe(html, {
+                    attributes: true,
+                    attributeFilter: ['data-palette'],
+                });
+                // Another tab changed the theme or the temporary palette variant.
+                window.addEventListener('storage', (event) => {
+                    if (event.key === 'portfolio.palette') {
+                        const palette = event.newValue;
+                        if (palette && palettes.includes(palette)) {
+                            html.dataset.palette = palette;
+                        } else {
+                            delete html.dataset.palette;
+                        }
+                        apply();
+                        return;
+                    }
+                    if (event.key !== 'theme') return;
+                    theme = event.newValue ?? 'system';
+                    apply();
+                });
+                // The header button flips between light and dark.
+                document.addEventListener('click', (event) => {
+                    if (!(event.target instanceof Element && event.target.closest('[data-theme-toggle]'))) return;
+                    theme = html.classList.contains('dark') ? 'light' : 'dark';
+                    try {
+                        localStorage.setItem('theme', theme);
+                    } catch {}
+                    apply();
+                });
+            })();
+        </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+    </head>
+    <body class="min-h-dvh">
+        <slot />
+    </body>
+</html>

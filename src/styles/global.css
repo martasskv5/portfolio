@@ -1,0 +1,353 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/monaspace-neon/400.css';
+@import '@fontsource/monaspace-neon/500.css';
+@import '@fontsource/monaspace-neon/700.css';
+
+/*
+ * Dark mode is the `.dark` class on <html> (shadcn / dithercn convention).
+ * Base.astro sets it from prefers-color-scheme, so the page still follows the system.
+ */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Warm-neutral charcoal in light mode, tinted dark surfaces per palette, no
+ * blue. Accents default to amber and coral (Ember); temporary palette variants
+ * selected with html[data-palette] override the accents and tints below:
+ * ember, leaf, moss, rose, mono. Tokens follow the same naming as StudentHost
+ * so pieces can be moved between the two projects.
+ */
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.17 0.006 80);
+    --card: oklch(0.972 0.004 85);
+    --card-foreground: oklch(0.17 0.006 80);
+    --muted: oklch(0.955 0.005 85);
+    --muted-foreground: oklch(0.52 0.012 80);
+    --border: oklch(0.915 0.007 85);
+    --primary: oklch(0.2 0.006 80);
+    --primary-foreground: oklch(0.984 0.003 85);
+    /* Ember (default) */
+    --brand: #ff9f1c;
+    --brand-text: oklch(0.52 0.15 60);
+    /* Monogram colours: the same in both themes. */
+    --brand-amber: #ff9f1c;
+    --brand-coral: #ff5e5b;
+    /* The hero's drifting field behind the monogram. */
+    --hero-field: oklch(0.88 0.05 75);
+
+    color-scheme: light;
+}
+
+.dark {
+    --background: oklch(0.18 0.03 62);
+    --foreground: oklch(0.965 0.006 80);
+    --card: oklch(0.23 0.035 62);
+    --card-foreground: oklch(0.965 0.006 80);
+    --muted: oklch(0.3 0.035 62);
+    --muted-foreground: oklch(0.72 0.025 70);
+    --border: oklch(1 0 0 / 10%);
+    --primary: oklch(0.93 0.005 80);
+    --primary-foreground: oklch(0.2 0.02 62);
+    --brand: #ffb347;
+    --brand-text: oklch(0.8 0.14 75);
+    --hero-field: oklch(0.34 0.07 62);
+
+    color-scheme: dark;
+}
+
+/* TEMP color variants for the palette switcher in MonogramHero. */
+
+/* Leaf: fresh lime to emerald on a green-tinted charcoal. */
+:root[data-palette='leaf'] {
+    --background: oklch(0.995 0.003 140);
+    --foreground: oklch(0.18 0.008 145);
+    --card: oklch(0.972 0.008 140);
+    --card-foreground: oklch(0.18 0.008 145);
+    --muted: oklch(0.955 0.01 140);
+    --muted-foreground: oklch(0.52 0.015 145);
+    --border: oklch(0.915 0.012 140);
+    --primary: oklch(0.2 0.008 145);
+    --primary-foreground: oklch(0.984 0.003 145);
+    --brand: #65a30d;
+    --brand-text: oklch(0.47 0.14 145);
+    --brand-amber: #84cc16;
+    --brand-coral: #10b981;
+    --hero-field: oklch(0.89 0.06 135);
+    --dither-color-orange: oklch(0.58 0.15 150);
+}
+.dark[data-palette='leaf'] {
+    --background: oklch(0.18 0.04 155);
+    --foreground: oklch(0.965 0.006 145);
+    --card: oklch(0.23 0.045 155);
+    --card-foreground: oklch(0.965 0.006 145);
+    --muted: oklch(0.3 0.045 155);
+    --muted-foreground: oklch(0.72 0.025 150);
+    --primary: oklch(0.93 0.005 145);
+    --primary-foreground: oklch(0.2 0.01 150);
+    --brand: #a3e635;
+    --brand-text: oklch(0.83 0.16 140);
+    --brand-amber: #a3e635;
+    --brand-coral: #34d399;
+    --hero-field: oklch(0.32 0.08 150);
+    --dither-color-orange: oklch(0.76 0.16 152);
+}
+
+/* Moss: warm olive-lime to pine on an olive-tinted charcoal. */
+:root[data-palette='moss'] {
+    --background: oklch(0.992 0.005 115);
+    --foreground: oklch(0.18 0.008 120);
+    --card: oklch(0.97 0.008 115);
+    --card-foreground: oklch(0.18 0.008 120);
+    --muted: oklch(0.955 0.01 115);
+    --muted-foreground: oklch(0.52 0.015 120);
+    --border: oklch(0.915 0.012 115);
+    --primary: oklch(0.2 0.008 120);
+    --primary-foreground: oklch(0.984 0.003 120);
+    --brand: #6f8f2e;
+    --brand-text: oklch(0.45 0.1 130);
+    --brand-amber: #a9c43a;
+    --brand-coral: #2f8f5b;
+    --hero-field: oklch(0.88 0.045 120);
+    --dither-color-orange: oklch(0.56 0.11 130);
+}
+.dark[data-palette='moss'] {
+    --background: oklch(0.18 0.035 128);
+    --foreground: oklch(0.965 0.005 120);
+    --card: oklch(0.23 0.04 128);
+    --card-foreground: oklch(0.965 0.005 120);
+    --muted: oklch(0.3 0.04 128);
+    --muted-foreground: oklch(0.72 0.02 125);
+    --primary: oklch(0.93 0.004 120);
+    --primary-foreground: oklch(0.2 0.01 125);
+    --brand: #c9e265;
+    --brand-text: oklch(0.82 0.12 125);
+    --brand-amber: #c9e265;
+    --brand-coral: #3fbf7f;
+    --hero-field: oklch(0.31 0.06 130);
+    --dither-color-orange: oklch(0.76 0.13 130);
+}
+
+/* Rose: pink to crimson on a warm rose-tinted charcoal. */
+:root[data-palette='rose'] {
+    --background: oklch(0.996 0.003 10);
+    --foreground: oklch(0.18 0.008 15);
+    --card: oklch(0.972 0.008 10);
+    --card-foreground: oklch(0.18 0.008 15);
+    --muted: oklch(0.955 0.01 10);
+    --muted-foreground: oklch(0.52 0.015 10);
+    --border: oklch(0.915 0.012 10);
+    --primary: oklch(0.2 0.008 15);
+    --primary-foreground: oklch(0.984 0.003 10);
+    --brand: #e11d48;
+    --brand-text: oklch(0.5 0.18 15);
+    --brand-amber: #f472b6;
+    --brand-coral: #e11d48;
+    --hero-field: oklch(0.9 0.04 350);
+    --dither-color-orange: oklch(0.6 0.19 15);
+}
+.dark[data-palette='rose'] {
+    --background: oklch(0.18 0.035 10);
+    --foreground: oklch(0.965 0.004 10);
+    --card: oklch(0.23 0.04 10);
+    --card-foreground: oklch(0.965 0.004 10);
+    --muted: oklch(0.3 0.04 10);
+    --muted-foreground: oklch(0.72 0.02 10);
+    --primary: oklch(0.93 0.004 10);
+    --primary-foreground: oklch(0.2 0.008 15);
+    --brand: #fb7185;
+    --brand-text: oklch(0.82 0.14 15);
+    --brand-amber: #f472b6;
+    --brand-coral: #fb7185;
+    --hero-field: oklch(0.33 0.07 10);
+    --dither-color-orange: oklch(0.78 0.16 10);
+}
+
+/* Mono: neutral white to grey, no hue. */
+:root[data-palette='mono'] {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.17 0 0);
+    --card: oklch(0.97 0 0);
+    --card-foreground: oklch(0.17 0 0);
+    --muted: oklch(0.95 0 0);
+    --muted-foreground: oklch(0.5 0 0);
+    --border: oklch(0.91 0 0);
+    --primary: oklch(0.2 0 0);
+    --primary-foreground: oklch(0.984 0 0);
+    --brand: #525252;
+    --brand-text: oklch(0.42 0 0);
+    --brand-amber: #737373;
+    --brand-coral: #404040;
+    --hero-field: oklch(0.88 0 0);
+    --dither-color-orange: oklch(0.55 0 0);
+}
+.dark[data-palette='mono'] {
+    --background: oklch(0.16 0 0);
+    --foreground: oklch(0.965 0 0);
+    --card: oklch(0.21 0 0);
+    --card-foreground: oklch(0.965 0 0);
+    --muted: oklch(0.28 0 0);
+    --muted-foreground: oklch(0.7 0 0);
+    --primary: oklch(0.93 0 0);
+    --primary-foreground: oklch(0.2 0 0);
+    --brand: #d4d4d4;
+    --brand-text: oklch(0.85 0 0);
+    --brand-amber: #e5e5e5;
+    --brand-coral: #a3a3a3;
+    --hero-field: oklch(0.32 0 0);
+    --dither-color-orange: oklch(0.78 0 0);
+}
+
+@theme inline {
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Monaspace Neon', ui-monospace, 'SFMono-Regular', monospace;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-brand: var(--brand);
+    --color-brand-text: var(--brand-text);
+
+    /* dithercn tokens */
+    --color-dither-ink: var(--dither-ink);
+    --color-dither-paper: var(--dither-paper);
+    --color-dither-blue: var(--dither-color-blue);
+    --color-dither-purple: var(--dither-color-purple);
+    --color-dither-green: var(--dither-color-green);
+    --color-dither-pink: var(--dither-color-pink);
+    --color-dither-orange: var(--dither-color-orange);
+    --color-dither-red: var(--dither-color-red);
+    --color-dither-grey: var(--dither-color-grey);
+}
+
+@layer base {
+    /* dithercn tokens (installed by dither-tokens, mapped to the theme above). */
+    :root {
+    --dither-ink: var(--primary);
+    --dither-paper: var(--background);
+    --dither-cell: 3px;
+    --dither-color-blue: oklch(0.56 0.18 248);
+    --dither-color-purple: oklch(0.53 0.22 302);
+    --dither-color-green: oklch(0.58 0.15 152);
+    --dither-color-pink: oklch(0.58 0.21 355);
+    --dither-color-orange: oklch(0.64 0.17 52);
+    --dither-color-red: oklch(0.55 0.21 27);
+    --dither-color-grey: oklch(0.55 0 0);
+    --dither-bloom: 0.6;
+    }
+
+    .dark {
+    --dither-ink: var(--primary);
+    --dither-paper: var(--background);
+    --dither-cell: 3px;
+    --dither-color-blue: oklch(0.72 0.14 240);
+    --dither-color-purple: oklch(0.7 0.18 304);
+    --dither-color-green: oklch(0.78 0.17 152);
+    --dither-color-pink: oklch(0.74 0.17 354);
+    --dither-color-orange: oklch(0.79 0.15 62);
+    --dither-color-red: oklch(0.68 0.2 25);
+    --dither-color-grey: oklch(0.66 0 0);
+    --dither-bloom: 1;
+    }
+
+    *,
+    ::before,
+    ::after {
+        border-color: var(--border);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+
+    body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background: var(--brand);
+        color: oklch(0.15 0.02 60);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+@layer components {
+    /* Square ghost button for the header (theme toggle), like the landing page. */
+    .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.25rem;
+        height: 2.25rem;
+        padding: 0 0.5rem;
+        color: var(--muted-foreground);
+        transition:
+            background-color 150ms,
+            color 150ms;
+    }
+
+    .icon-btn:hover {
+        background: var(--muted);
+        color: var(--foreground);
+    }
+
+    .pixelated {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.5rem;
+        padding: 0 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        border: 1px solid transparent;
+        transition:
+            background-color 150ms,
+            color 150ms,
+            border-color 150ms;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+    }
+
+    .btn-primary:hover {
+        background: color-mix(in oklch, var(--primary) 82%, var(--brand));
+    }
+
+    .btn-ghost {
+        border-color: var(--border);
+        color: var(--foreground);
+        background: var(--background);
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--brand);
+    }
+}
